@@ -109,8 +109,9 @@ func (h *Handler) WithAttrs(attrs []slog.Attr) slog.Handler {
 	}
 
 	return &Handler{
-		baseURL: h.baseURL,
-		preset:  m,
+		baseURL:      h.baseURL,
+		preset:       m,
+		currentGroup: h.currentGroup,
 	}
 }
 
@@ -121,6 +122,6 @@ func (h *Handler) WithGroup(name string) slog.Handler {
 	return &Handler{
 		baseURL:      h.baseURL,
 		preset:       h.preset,
-		currentGroup: append(h.currentGroup, name),
+		currentGroup: append(h.currentGroup[:len(h.currentGroup):len(h.currentGroup)], name),
 	}
 }
