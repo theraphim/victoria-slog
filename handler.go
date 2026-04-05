@@ -1,3 +1,6 @@
+// Package victoriaslog implements a trivially simple slog Handler to upload
+// logs to VictoriaMetrics. It is useful when you just need to upload logs
+// without pulling the entire opentelemetry package into your system.
 package victoriaslog
 
 import (
@@ -85,7 +88,12 @@ func (h *Handler) Handle(ctx context.Context, record slog.Record) error {
 		return err
 	}
 
-	resp, err := http.Post(h.baseURL, "application/stream+json", bytes.NewReader(b))
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, h.baseURL, bytes.NewReader(b))
+	if err != nil {
+		return err
+	}
+	req.Header.Set("Content-Type", "application/stream+json")
+	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		return err
 	}
