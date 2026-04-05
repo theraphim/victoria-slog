@@ -20,10 +20,9 @@ type Handler struct {
 	currentGroup []string
 }
 
-// New takes the base URL of the VictoriaMetrics instance, the service name, version, and instance
-// and returns a new Handler that sends logs to the VictoriaMetrics instance.
-// The log records are sent to the VictoriaMetrics instance in JSON format.
-// The log records are sent to the /insert/jsonline endpoint.
+// New takes the base URL of the VictoriaLogs service, the service name, version, and instance
+// and returns a new Handler that sends logs to VictoriaLogs.
+// The log records are sent in JSON format to the /insert/jsonline endpoint.
 // The service name, version, and instance are added as stream fields.
 func New(baseURL, serviceName, serviceVersion, serviceInstance string) *Handler {
 	return &Handler{
